@@ -4,7 +4,7 @@ Tags: faq, faqs, accordion, faq-shortcode, faq-block
 Requires at least: 5.2
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPL-2.0+
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -139,6 +139,9 @@ Follow these simple steps to install the FAQly – Ultimate FAQ Plugin:
 If you need any further assistance, feel free to check our documentation or reach out for support.
 
 == Changelog ==
+
+= 1.2.2 - 28-07-2026 =
+* Updated bundle count.
 
 = 1.2.1 - 02-07-2026 =
 * Added Quick-Start FAQ Templates: instantly create a pre-filled FAQ group from ready-made content packs.

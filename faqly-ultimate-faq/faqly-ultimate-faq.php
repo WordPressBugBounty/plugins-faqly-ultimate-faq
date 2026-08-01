@@ -3,7 +3,7 @@
  * Plugin Name:       FAQly – Ultimate FAQ
  * Plugin URI:        https://www.seothemesexpert.com/products/best-wordpress-faq-plugin-free
  * Description:       A plugin to manage FAQs and display them as an accordion using a shortcode.
- * Version:           1.2.1
+ * Version:           1.2.2
  * Requires at least: 5.2
  * Requires PHP:      7.4
  * Author:            drakearthur
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
 }
 define('FAQLY_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('FAQLY_PLUGIN_URL', plugin_dir_url(__FILE__));
-define('FAQLY_PLUGIN_VERSION', '1.2.1');
+define('FAQLY_PLUGIN_VERSION', '1.2.2');
 
 define('FAQLY_PLUGIN_MAIN_URL', 'https://www.seothemesexpert.com/');
 define('FAQLY_PLUGIN_LICENSE_URL', 'https://license.seothemesexpert.com/api/public/');
@@ -353,7 +353,7 @@ function faqly_admin_notice_with_html() {
                     <?php echo esc_html('WORDPRESS THEMES BUNDLE'); ?>
                 </h1>
                 <p>
-                    <?php echo esc_html('GET OVER 60+ RESPONSIVE WORDPRESS THEMES FOR ONLY $79!'); ?>
+                    <?php echo esc_html('GET OVER 70+ RESPONSIVE WORDPRESS THEMES FOR ONLY $79!'); ?>
                 </p>
             </div>
 

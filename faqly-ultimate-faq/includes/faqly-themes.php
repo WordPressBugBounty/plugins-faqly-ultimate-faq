@@ -300,7 +300,7 @@ if (!defined('ABSPATH')) {
             }
 
             const bundleResponse = await fetchDataBySearchQuery(
-                "WordPress Theme Bundle | 60+ Premium"
+                "WordPress Theme Bundle | 70+ Premium"
             );
 
             if (bundleResponse?.data?.products?.length) {
