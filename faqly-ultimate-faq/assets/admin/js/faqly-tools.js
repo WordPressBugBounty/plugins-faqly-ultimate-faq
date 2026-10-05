@@ -138,7 +138,7 @@ jQuery(document).ready(function($) {
 
                 var ajaxData = {
                     action: 'faqly_import_data',
-                    data: jsonData,
+                    data: JSON.stringify(jsonData),
                     // skip_duplicates: skipDuplicates,
                     nonce: nonce
                 };

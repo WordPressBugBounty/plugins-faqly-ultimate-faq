@@ -2,9 +2,9 @@
 Contributors: drakearthur
 Tags: faq, faqs, accordion, faq-shortcode, faq-block
 Requires at least: 5.2
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPL-2.0+
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -139,6 +139,11 @@ Follow these simple steps to install the FAQly – Ultimate FAQ Plugin:
 If you need any further assistance, feel free to check our documentation or reach out for support.
 
 == Changelog ==
+
+= 1.2.3 - 03-10-2026 =
+* Fixed: FAQ import from the Tools page failed with "Invalid import data format" and could strip HTML from imported FAQ content.
+* Improved: Import now only accepts FAQly FAQs and FAQ groups and never overwrites other post types with a matching ID.
+* Tested up to WordPress 7.1.
 
 = 1.2.2 - 28-07-2026 =
 * Updated bundle count.

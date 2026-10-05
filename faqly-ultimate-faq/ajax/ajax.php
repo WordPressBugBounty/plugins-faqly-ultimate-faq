@@ -267,9 +267,12 @@ function faqly_import_data() {
             return;
         }
 
-        $import_data = sanitize_text_field(wp_unslash($_POST['data']));
-
-        $import_data = json_decode($import_data, true);
+        // The data is a JSON string; individual fields are sanitized per item below.
+        // sanitize_text_field() must not be applied here: it strips the HTML from the
+        // FAQ content and returns an empty string for array payloads.
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+        $raw_data = wp_unslash($_POST['data']);
+        $import_data = is_array($raw_data) ? $raw_data : json_decode((string) $raw_data, true);
 
         if (!is_array($import_data)) {
             wp_send_json_error('Invalid import data format');
@@ -284,10 +287,18 @@ function faqly_import_data() {
             }
 
             $post_id = intval($item['ID']);
-            $post_type = sanitize_text_field($item['post_type']);
+            $post_type = sanitize_key($item['post_type']);
 
-            // Check if post already exists
-            $existing_post = get_post($post_id);
+            // Only FAQly post types can be imported.
+            if (!in_array($post_type, array('faqly_faq', 'faqly_faq_group'), true)) {
+                continue;
+            }
+
+            // Check if post already exists (and is of the same type, so other content is never overwritten)
+            $existing_post = $post_id ? get_post($post_id) : null;
+            if ($existing_post && $existing_post->post_type !== $post_type) {
+                $existing_post = null;
+            }
 
             $post_data = [
                 'ID'           => $post_id,
