@@ -5,6 +5,11 @@
 jQuery(document).ready(function($) {
     'use strict';
 
+    // Escape product names before inserting them into the select markup.
+    function faqlyEscapeHtml(text) {
+        return $('<div>').text(text == null ? '' : String(text)).html();
+    }
+
     let tabCount = faqly_wc_vars.tab_count || 0;
 
     $('#add-new-faq-tab').on('click', function() {
@@ -57,7 +62,7 @@ jQuery(document).ready(function($) {
                 if (response.success && response.data) {
                     let options = '';
                     response.data.forEach(function(product) {
-                        options += '<option value="' + product.id + '">' + product.name + '</option>';
+                        options += '<option value="' + parseInt(product.id, 10) + '">' + faqlyEscapeHtml(product.name) + '</option>';
                     });
                     $('#specific-products-' + tabCount + ' select').html(options);
                 }
@@ -100,7 +105,7 @@ jQuery(document).ready(function($) {
                     let options = '';
                     response.data.forEach(function(product) {
                         const selected = $select.find('option[value="' + product.id + '"]').length > 0 ? 'selected' : '';
-                        options += '<option value="' + product.id + '" ' + selected + '>' + product.name + '</option>';
+                        options += '<option value="' + parseInt(product.id, 10) + '" ' + selected + '>' + faqlyEscapeHtml(product.name) + '</option>';
                     });
                     $select.html(options);
                 }

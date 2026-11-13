@@ -213,6 +213,12 @@ add_action('wp_ajax_faqly_export_data', 'faqly_export_data');
 
 function faqly_get_products() {
     try {
+        // Verify the request came from the FAQly WooCommerce settings screen
+        if (!isset($_POST['nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'faqly_wc_nonce')) {
+            wp_send_json_error('Security check failed');
+            return;
+        }
+
         // Check user permissions
         if (!current_user_can('manage_options')) {
             wp_send_json_error('Insufficient permissions');
@@ -327,7 +333,10 @@ function faqly_import_data() {
             // Update post meta
             if (isset($item['meta']) && is_array($item['meta'])) {
                 foreach ($item['meta'] as $meta_key => $meta_value) {
-                    update_post_meta($new_post_id, sanitize_key($meta_key), maybe_unserialize($meta_value));
+                    // The export writes meta values as plain JSON (arrays/strings), so nothing needs unserializing.
+                    // Values from an uploaded file are never unserialized, to prevent PHP object injection;
+                    // WordPress stores any serialized-looking string safely as plain text.
+                    update_post_meta($new_post_id, sanitize_key($meta_key), $meta_value);
                 }
             }
 

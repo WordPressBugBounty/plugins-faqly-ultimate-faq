@@ -4,7 +4,7 @@ Tags: faq, faqs, accordion, faq-shortcode, faq-block
 Requires at least: 5.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPL-2.0+
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -139,6 +139,12 @@ Follow these simple steps to install the FAQly – Ultimate FAQ Plugin:
 If you need any further assistance, feel free to check our documentation or reach out for support.
 
 == Changelog ==
+
+= 1.2.4 - 09-11-2026 =
+* Security: FAQ import no longer unserializes PHP objects from the uploaded file (prevents PHP object injection through a crafted import file).
+* Security: The WooCommerce product list request now verifies its nonce.
+* Fixed: WooCommerce product names are now escaped in the product selector, so a product title containing HTML can no longer run in the admin screen.
+* Fixed: The WordPress Theme Bundle card on the Themes tab was not showing, because it searched for an old product title. It now finds the bundle regardless of the theme count in its title.
 
 = 1.2.3 - 03-10-2026 =
 * Fixed: FAQ import from the Tools page failed with "Invalid import data format" and could strip HTML from imported FAQ content.

@@ -299,8 +299,10 @@ if (!defined('ABSPATH')) {
                 productCards.appendChild(colElement);
             }
 
+            // Search by the stable part of the title; the bundle is then picked by its handle below,
+            // so a change in the theme count on the store no longer breaks this card.
             const bundleResponse = await fetchDataBySearchQuery(
-                "WordPress Theme Bundle | 70+ Premium"
+                "WordPress Theme Bundle"
             );
 
             if (bundleResponse?.data?.products?.length) {
